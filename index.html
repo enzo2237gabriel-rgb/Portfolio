@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enzo Fontenele — Portfólio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black:   #080808;
+  --deep:    #0d0d0d;
+  --card:    #111111;
+  --border:  #1f1f1f;
+  --border2: #2a2a2a;
+  --gold:    #c9a84c;
+  --gold2:   #e8c97a;
+  --gold3:   #f5e0a0;
+  --goldL:   rgba(201,168,76,0.12);
+  --goldLL:  rgba(201,168,76,0.06);
+  --text:    #f0ece4;
+  --muted:   #7a7570;
+  --muted2:  #5a5550;
+  --white:   #ffffff;
+}
+
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+
+body {
+  background: var(--black);
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── CURSOR ── */
+#cur { width:8px; height:8px; background:var(--gold); border-radius:50%; position:fixed; top:0; left:0; pointer-events:none; z-index:9999; transition:transform .15s, width .2s, height .2s; }
+#cur-ring { width:32px; height:32px; border:1px solid rgba(201,168,76,.4); border-radius:50%; position:fixed; top:0; left:0; pointer-events:none; z-index:9998; transition:all .12s ease; }
+body:has(a:hover) #cur, body:has(button:hover) #cur { transform:scale(2.5); background:var(--gold2); }
+body:has(a:hover) #cur-ring, body:has(button:hover) #cur-ring { transform:scale(1.6); border-color:var(--gold2); }
+
+/* ── GRAIN TEXTURE ── */
+body::before {
+  content:''; position:fixed; inset:0; pointer-events:none; z-index:999; opacity:.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* ── NAV ── */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  padding:1.4rem 5rem;
+  display:flex; justify-content:space-between; align-items:center;
+  background:rgba(8,8,8,.88); backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo {
+  font-family:'Cormorant Garamond', serif;
+  font-size:1.5rem; font-weight:600; font-style:italic;
+  color:var(--gold); letter-spacing:.02em;
+}
+.nav-links { display:flex; gap:2.5rem; list-style:none; }
+.nav-links a {
+  font-family:'DM Mono', monospace; font-size:.7rem;
+  color:var(--muted); text-decoration:none; letter-spacing:.12em;
+  text-transform:uppercase; transition:color .25s;
+}
+.nav-links a:hover { color:var(--gold); }
+
+/* ── HERO ── */
+.hero {
+  min-height:100vh; display:flex; align-items:center;
+  padding:9rem 5rem 5rem; position:relative; overflow:hidden;
+}
+.hero-lines {
+  position:absolute; inset:0; pointer-events:none;
+  background-image:
+    linear-gradient(rgba(201,168,76,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,.03) 1px, transparent 1px);
+  background-size:80px 80px;
+}
+.hero-glow {
+  position:absolute; width:700px; height:700px;
+  background:radial-gradient(circle, rgba(201,168,76,.06) 0%, transparent 65%);
+  top:-200px; right:-150px; pointer-events:none;
+}
+.hero-glow2 {
+  position:absolute; width:500px; height:500px;
+  background:radial-gradient(circle, rgba(201,168,76,.04) 0%, transparent 65%);
+  bottom:-100px; left:5%; pointer-events:none;
+}
+
+.hero-eyebrow {
+  display:flex; align-items:center; gap:1rem;
+  font-family:'DM Mono', monospace; font-size:.7rem;
+  color:var(--gold); letter-spacing:.2em; text-transform:uppercase;
+  margin-bottom:2.5rem;
+  animation:fadeUp .9s ease both;
+}
+.hero-eyebrow::before { content:''; width:48px; height:1px; background:var(--gold); opacity:.6; }
+
+.hero-name {
+  font-family:'Cormorant Garamond', serif;
+  font-size:clamp(5rem, 12vw, 10rem);
+  font-weight:300; line-height:.9;
+  letter-spacing:-.02em;
+  margin-bottom:2.5rem;
+  animation:fadeUp .9s .1s ease both;
+}
+.hero-name .first { display:block; color:var(--text); }
+.hero-name .last  { display:block; color:transparent; -webkit-text-stroke:1px rgba(201,168,76,.35); }
+
+.hero-desc {
+  font-size:1rem; color:var(--muted); max-width:480px;
+  line-height:1.8; font-weight:300; margin-bottom:3rem;
+  animation:fadeUp .9s .2s ease both;
+}
+
+.hero-actions {
+  display:flex; gap:1rem; flex-wrap:wrap;
+  animation:fadeUp .9s .3s ease both;
+}
+
+.btn-gold {
+  padding:.85rem 2rem; background:var(--gold); color:#080808;
+  font-family:'DM Mono', monospace; font-size:.72rem; font-weight:500;
+  letter-spacing:.08em; text-transform:uppercase;
+  text-decoration:none; border:none; cursor:none;
+  display:inline-flex; align-items:center; gap:.5rem;
+  transition:all .25s; position:relative; overflow:hidden;
+}
+.btn-gold::before {
+  content:''; position:absolute; inset:0;
+  background:var(--gold2); transform:scaleX(0); transform-origin:left;
+  transition:transform .3s ease;
+}
+.btn-gold:hover::before { transform:scaleX(1); }
+.btn-gold span { position:relative; z-index:1; }
+.btn-gold:hover { transform:translateY(-2px); box-shadow:0 12px 32px rgba(201,168,76,.25); }
+
+.btn-ghost {
+  padding:.85rem 2rem; background:transparent; color:var(--text);
+  border:1px solid var(--border2); font-family:'DM Mono', monospace;
+  font-size:.72rem; letter-spacing:.08em; text-transform:uppercase;
+  text-decoration:none; cursor:none;
+  display:inline-flex; align-items:center; gap:.5rem; transition:all .25s;
+}
+.btn-ghost:hover { border-color:var(--gold); color:var(--gold); transform:translateY(-2px); }
+
+.hero-scroll {
+  position:absolute; bottom:3rem; right:5rem;
+  font-family:'DM Mono', monospace; font-size:.65rem;
+  color:var(--muted2); letter-spacing:.15em; text-transform:uppercase;
+  writing-mode:vertical-rl; display:flex; align-items:center; gap:.75rem;
+  animation:fadeUp .9s .5s ease both;
+}
+.hero-scroll::after { content:''; width:1px; height:48px; background:var(--border2); }
+
+/* ── DIVIDER ── */
+.divider { width:100%; height:1px; background:var(--border); }
+
+/* ── SECTIONS ── */
+section { padding:8rem 5rem; position:relative; }
+.section-eyebrow {
+  font-family:'DM Mono', monospace; font-size:.68rem;
+  color:var(--gold); letter-spacing:.2em; text-transform:uppercase;
+  margin-bottom:.75rem; display:flex; align-items:center; gap:.75rem;
+}
+.section-eyebrow::after { content:''; width:40px; height:1px; background:rgba(201,168,76,.4); }
+.section-title {
+  font-family:'Cormorant Garamond', serif;
+  font-size:clamp(2.5rem, 5vw, 4.5rem);
+  font-weight:300; letter-spacing:-.02em; line-height:1.05;
+  margin-bottom:4rem; color:var(--text);
+}
+
+/* ── SOBRE ── */
+.about-layout { display:grid; grid-template-columns:1.5fr 1fr; gap:6rem; align-items:start; max-width:1100px; margin-bottom:5rem; }
+.about-body { color:var(--muted); line-height:2; font-size:1rem; font-weight:300; }
+.about-body p+p { margin-top:1.25rem; }
+.about-body strong { color:var(--text); font-weight:500; }
+
+.facts-list { display:flex; flex-direction:column; border-top:1px solid var(--border); }
+.fact-item {
+  display:flex; align-items:flex-start; gap:1rem;
+  padding:1.2rem 0; border-bottom:1px solid var(--border);
+  transition:background .2s;
+}
+.fact-item:hover { padding-left:.5rem; }
+.fact-icon { font-size:1rem; width:28px; flex-shrink:0; margin-top:2px; }
+.fact-lbl { font-family:'DM Mono', monospace; font-size:.6rem; color:var(--muted2); letter-spacing:.12em; text-transform:uppercase; margin-bottom:.2rem; }
+.fact-val { font-size:.9rem; font-weight:500; color:var(--text); line-height:1.4; }
+
+/* STAT CARDS */
+.stat-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); max-width:1100px; }
+.stat-card {
+  background:var(--card); padding:2.5rem 2rem;
+  position:relative; overflow:hidden;
+  transition:background .3s;
+}
+.stat-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:1px;
+  background:linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity:0; transition:opacity .4s;
+}
+.stat-card:hover { background:#141414; }
+.stat-card:hover::before { opacity:1; }
+.stat-num {
+  font-family:'Cormorant Garamond', serif; font-size:4rem;
+  font-weight:300; color:var(--gold); line-height:1;
+  margin-bottom:.5rem;
+}
+.stat-label { font-size:.95rem; font-weight:500; color:var(--text); }
+
+/* ── PROJETOS ── */
+.proj-section { background:var(--deep); }
+.proj-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); max-width:1100px; }
+.proj-card {
+  background:var(--card); padding:2.5rem;
+  display:flex; flex-direction:column; gap:.75rem;
+  position:relative; overflow:hidden; transition:background .3s;
+}
+.proj-card::after {
+  content:''; position:absolute; bottom:0; left:0; right:0; height:1px;
+  background:linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity:0; transition:opacity .4s;
+}
+.proj-card:hover { background:#141414; }
+.proj-card:hover::after { opacity:1; }
+.proj-card:hover .proj-arrow { opacity:1; transform:translate(4px,-4px); }
+
+.proj-top { display:flex; justify-content:space-between; align-items:flex-start; }
+.proj-index { font-family:'DM Mono', monospace; font-size:.65rem; color:var(--gold); letter-spacing:.1em; }
+.proj-links { display:flex; gap:.5rem; }
+.proj-link {
+  font-family:'DM Mono', monospace; font-size:.6rem; color:var(--muted2);
+  text-decoration:none; padding:.25rem .6rem; border:1px solid var(--border2);
+  letter-spacing:.06em; transition:all .2s;
+}
+.proj-link:hover { color:var(--gold); border-color:var(--gold); }
+
+.proj-title {
+  font-family:'Cormorant Garamond', serif;
+  font-size:1.6rem; font-weight:400; color:var(--text);
+  letter-spacing:-.01em; line-height:1.2;
+}
+.proj-desc { color:var(--muted); font-size:.875rem; line-height:1.75; font-weight:300; flex:1; }
+.proj-tags { display:flex; flex-wrap:wrap; gap:.4rem; }
+.proj-tag {
+  font-family:'DM Mono', monospace; font-size:.6rem;
+  color:var(--gold); background:var(--goldLL);
+  border:1px solid rgba(201,168,76,.15); padding:.2rem .65rem;
+  letter-spacing:.06em;
+}
+.proj-done {
+  font-family:'DM Mono', monospace; font-size:.6rem;
+  color:var(--gold); letter-spacing:.1em; display:flex; align-items:center; gap:.4rem;
+}
+.proj-done::before { content:''; width:6px; height:6px; background:var(--gold); border-radius:50%; }
+.proj-arrow { font-size:1.2rem; color:var(--gold); opacity:0; transition:all .3s; margin-left:auto; }
+
+/* ── FORMAÇÃO ── */
+.edu-section { background:var(--black); }
+.timeline { max-width:800px; }
+.tl-item {
+  display:grid; grid-template-columns:160px 1fr;
+  gap:2rem; padding:2.5rem 0; border-bottom:1px solid var(--border);
+  position:relative;
+}
+.tl-item:first-child { border-top:1px solid var(--border); }
+.tl-item:hover .tl-dot { background:var(--gold2); box-shadow:0 0 16px rgba(201,168,76,.4); }
+
+.tl-left { padding-top:.2rem; }
+.tl-date { font-family:'DM Mono', monospace; font-size:.68rem; color:var(--muted2); letter-spacing:.08em; margin-bottom:.5rem; }
+.tl-dot { width:8px; height:8px; background:var(--gold); border-radius:50%; transition:all .3s; }
+
+.tl-right {}
+.tl-title { font-family:'Cormorant Garamond', serif; font-size:1.4rem; font-weight:400; color:var(--text); margin-bottom:.2rem; }
+.tl-sub { font-family:'DM Mono', monospace; font-size:.68rem; color:var(--gold); letter-spacing:.06em; margin-bottom:.75rem; }
+.tl-desc { color:var(--muted); font-size:.875rem; line-height:1.75; font-weight:300; }
+.tl-cert {
+  display:inline-flex; align-items:center; gap:.4rem; margin-top:.75rem;
+  font-family:'DM Mono', monospace; font-size:.62rem; color:var(--gold);
+  background:var(--goldLL); border:1px solid rgba(201,168,76,.2);
+  padding:.25rem .7rem; letter-spacing:.08em;
+}
+
+/* ── CONTATO ── */
+.contact-section { background:var(--deep); }
+.contact-intro { color:var(--muted); font-size:1rem; font-weight:300; line-height:1.8; max-width:520px; margin-bottom:3.5rem; }
+.contact-list { max-width:680px; }
+.contact-item {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:1.5rem 0; border-bottom:1px solid var(--border);
+  text-decoration:none; color:var(--text); transition:all .25s;
+}
+.contact-item:hover { color:var(--gold); padding-left:.5rem; }
+.contact-item:hover .c-arrow { opacity:1; transform:translateX(6px); color:var(--gold); }
+.c-left { display:flex; align-items:center; gap:1rem; }
+.c-icon { font-size:1rem; width:32px; }
+.c-lbl { font-family:'DM Mono', monospace; font-size:.62rem; color:var(--muted2); letter-spacing:.1em; text-transform:uppercase; display:block; margin-bottom:.2rem; }
+.c-val { font-size:.95rem; font-weight:500; }
+.c-arrow { font-size:1.1rem; opacity:0; transition:all .25s; color:var(--muted2); }
+
+/* ── FOOTER ── */
+footer {
+  padding:2rem 5rem; border-top:1px solid var(--border);
+  display:flex; justify-content:space-between; align-items:center;
+  background:var(--black);
+}
+.foot-logo { font-family:'Cormorant Garamond', serif; font-size:1.1rem; font-style:italic; color:var(--gold); }
+.foot-copy { font-family:'DM Mono', monospace; font-size:.62rem; color:var(--muted2); letter-spacing:.08em; }
+
+/* ── REVEAL ANIMATIONS ── */
+@keyframes fadeUp { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:translateY(0); } }
+.reveal { opacity:0; transform:translateY(32px); transition:opacity .8s ease, transform .8s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media (max-width:1024px) {
+  .proj-grid { grid-template-columns:1fr 1fr; }
+  .stat-grid { grid-template-columns:1fr 1fr 1fr; }
+}
+@media (max-width:768px) {
+  nav { padding:1.2rem 1.5rem; }
+  .nav-links { display:none; }
+  .hero, section { padding:6rem 1.5rem 4rem; }
+  .about-layout { grid-template-columns:1fr; gap:3rem; }
+  .proj-grid, .stat-grid { grid-template-columns:1fr; }
+  .tl-item { grid-template-columns:1fr; gap:.75rem; }
+  footer { flex-direction:column; gap:.5rem; text-align:center; padding:1.5rem; }
+  .hero-scroll { display:none; }
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">E. Fontenele</div>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#projetos">Projetos</a></li>
+    <li><a href="#educacao">Formação</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-lines"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+
+  <div style="position:relative;z-index:2;">
+    <div class="hero-eyebrow">3º Ano · Técnico em Saneamento Integrado</div>
+    <h1 class="hero-name">
+      <span class="first">Enzo Gabriel Matias</span>
+      <span class="last" style="-webkit-text-stroke:0; color:#f0ece4;">Fontenele</span>
+    </h1>
+    <p class="hero-desc">
+      Estudante do ensino médio com formação técnica em saneamento e habilidades 
+      em tecnologia desenvolvidas por iniciativa própria. Busco meu primeiro estágio 
+      para contribuir com comprometimento e crescer com uma equipe de verdade.
+    </p>
+    <div class="hero-actions">
+      <a href="#projetos" class="btn-gold"><span>Ver projetos</span><span>→</span></a>
+      <a href="#contato" class="btn-ghost">Entrar em contato</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">role para explorar</div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="section-eyebrow">01 — Sobre</div>
+  <h2 class="section-title">Quem sou eu</h2>
+
+  <div class="about-layout">
+    <div class="about-body reveal">
+      <p>
+        Me chamo <strong>Enzo Gabriel Matias Fontenele</strong> e estou no <strong>3º ano do Ensino Médio</strong>, 
+        cursando o <strong>Técnico em Saneamento Integrado</strong> em Fortaleza. Ao longo da formação, 
+        desenvolvi conhecimentos práticos em <strong>AutoCAD, QGIS, vidrarias laboratoriais e 
+        levantamentos topográficos</strong> — ferramentas que aplico diretamente nas atividades do curso.
+      </p>
+      <p>
+        Além da área técnica, desenvolvi habilidades em programação e tecnologia por iniciativa própria. 
+        Já criei um site para uma clínica psicanalítica, um bot para uma plataforma de escritório de 
+        Engenharia Civil, e uma apresentação interativa da matéria de saneamento utilizando HTML — 
+        experiências que me ensinaram a entregar soluções reais com responsabilidade.
+      </p>
+      <p>
+        Busco uma oportunidade de estágio na área de saneamento onde possa aplicar o que aprendi, 
+        trabalhar com uma equipe de verdade e continuar crescendo com <strong>comprometimento 
+        e responsabilidade</strong>.
+      </p>
+    </div>
+
+    <div class="facts-list reveal">
+      <div class="fact-item">
+        <span class="fact-icon">🎓</span>
+        <div><div class="fact-lbl">Escolaridade</div><div class="fact-val">3º Ano — Ensino Médio</div></div>
+      </div>
+      <div class="fact-item">
+        <span class="fact-icon">🔧</span>
+        <div><div class="fact-lbl">Curso Técnico</div><div class="fact-val">Técnico em Saneamento Integrado</div></div>
+      </div>
+      <div class="fact-item">
+        <span class="fact-icon">📍</span>
+        <div><div class="fact-lbl">Localização</div><div class="fact-val">Fortaleza, CE — Brasil</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stat-grid reveal">
+    <div class="stat-card">
+      <div class="stat-num">03</div>
+      <div class="stat-label">Projetos concluídos</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">03</div>
+      <div class="stat-label">Certificações</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJETOS -->
+<section class="proj-section" id="projetos">
+  <div class="section-eyebrow">02 — Projetos</div>
+  <h2 class="section-title">O que eu já construí</h2>
+
+  <div class="proj-grid">
+
+    <div class="proj-card reveal">
+      <div class="proj-top">
+        <span class="proj-index">001</span>
+        <div class="proj-links">
+          <a href="https://github.com/enzo2237gabriel-rgb/BOT-MOVA" target="_blank" class="proj-link">GitHub ↗</a>
+        </div>
+      </div>
+      <h3 class="proj-title">BOT-MOVA</h3>
+      <p class="proj-desc">
+        Bot desenvolvido em Python para automação de tarefas repetitivas. 
+        Nasceu da vontade de aplicar na prática os conceitos aprendidos no curso de 
+        Python — e foi onde entendi como scripts podem resolver problemas reais 
+        de forma eficiente e automática.
+      </p>
+      <div class="proj-tags">
+        <span class="proj-tag">Python</span>
+        <span class="proj-tag">Automação</span>
+      </div>
+      <div class="proj-done">Concluído</div>
+    </div>
+
+    <div class="proj-card reveal">
+      <div class="proj-top">
+        <span class="proj-index">002</span>
+        <div class="proj-links">
+          <a href="https://github.com/enzo2237gabriel-rgb/Clinica" target="_blank" class="proj-link">GitHub ↗</a>
+          <a href="https://clinicapsicanalitca.vercel.app" target="_blank" class="proj-link">Demo ↗</a>
+        </div>
+      </div>
+      <h3 class="proj-title">Clínica</h3>
+      <p class="proj-desc">
+        Site institucional completo para uma clínica de psicanálise, com seções de 
+        apresentação, serviços e contato via WhatsApp e e-mail. Desenvolvido com 
+        Flask e Python, hospedado no Vercel. Aprendi na prática sobre deploy e 
+        integração front-end com back-end.
+      </p>
+      <div class="proj-tags">
+        <span class="proj-tag">HTML</span>
+        <span class="proj-tag">CSS</span>
+        <span class="proj-tag">JavaScript</span>
+        <span class="proj-tag">Flask</span>
+        <span class="proj-tag">Vercel</span>
+      </div>
+      <div class="proj-done">Concluído</div>
+    </div>
+
+    <div class="proj-card reveal">
+      <div class="proj-top">
+        <span class="proj-index">003</span>
+        <div class="proj-links">
+          <a href="https://github.com/enzo2237gabriel-rgb/Site" target="_blank" class="proj-link">GitHub ↗</a>
+          <a href="https://site-sistema-de-saneamento.vercel.app" target="_blank" class="proj-link">Demo ↗</a>
+        </div>
+      </div>
+      <h3 class="proj-title">Sistema de Saneamento</h3>
+      <p class="proj-desc">
+        Site informativo sobre saneamento básico, desenvolvido do zero em HTML 
+        e publicado no Vercel. Une o conhecimento técnico do curso de Saneamento 
+        Integrado com habilidades de desenvolvimento web — meu primeiro projeto 
+        que conecta as duas áreas.
+      </p>
+      <div class="proj-tags">
+        <span class="proj-tag">HTML</span>
+        <span class="proj-tag">CSS</span>
+        <span class="proj-tag">Vercel</span>
+      </div>
+      <div class="proj-done">Concluído</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FORMAÇÃO -->
+<section class="edu-section" id="educacao">
+  <div class="section-eyebrow">03 — Formação</div>
+  <h2 class="section-title">Formação Acadêmica</h2>
+
+  <div class="timeline">
+
+    <div class="tl-item reveal">
+      <div class="tl-left">
+        <div class="tl-date">2024 — 2026</div>
+        <div class="tl-dot"></div>
+      </div>
+      <div class="tl-right">
+        <div class="tl-title">Ensino Médio — 3º Ano</div>
+        <div class="tl-sub">Escola Estadual — Fortaleza, CE</div>
+        <p class="tl-desc">Cursando o último ano do ensino médio com formação voltada para a área de saneamento ambiental e infraestrutura. Ao longo do curso desenvolvi visão analítica, leitura de dados técnicos e interesse em unir essa base à tecnologia para resolver problemas reais.</p>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-left">
+        <div class="tl-date">2024 — 2026</div>
+        <div class="tl-dot"></div>
+      </div>
+      <div class="tl-right">
+        <div class="tl-title">Técnico em Saneamento Integrado</div>
+        <div class="tl-sub">Instituição Técnica — Fortaleza, CE</div>
+        <p class="tl-desc">Curso técnico integrado ao ensino médio com foco em sistemas de saneamento, meio ambiente e infraestrutura. Desenvolve leitura técnica de dados, visão analítica e resolução de problemas práticos.</p>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-left">
+        <div class="tl-date">2026</div>
+        <div class="tl-dot"></div>
+      </div>
+      <div class="tl-right">
+        <div class="tl-title">Python Básico</div>
+        <div class="tl-sub">Fundação Bradesco — Curso Online</div>
+        <p class="tl-desc">Fundamentos da linguagem Python: variáveis, tipos de dados, estruturas de controle, funções, listas e dicionários. Base para todos os projetos de automação que desenvolvi depois.</p>
+        <span class="tl-cert">✓ Certificado emitido</span>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-left">
+        <div class="tl-date">2026</div>
+        <div class="tl-dot"></div>
+      </div>
+      <div class="tl-right">
+        <div class="tl-title">Fundamentos de TI: Hardware e Software</div>
+        <div class="tl-sub">Fundação Bradesco — Curso Online</div>
+        <p class="tl-desc">Conceitos essenciais de TI: componentes de hardware, sistemas operacionais, redes, segurança básica e funcionamento do software. Me deu uma visão completa de como a tecnologia funciona por baixo dos panos.</p>
+        <span class="tl-cert">✓ Certificado emitido</span>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-left">
+        <div class="tl-date">2026</div>
+        <div class="tl-dot"></div>
+      </div>
+      <div class="tl-right">
+        <div class="tl-title">Pacote Office — Excel e Word</div>
+        <div class="tl-sub">Curso Online</div>
+        <p class="tl-desc">Domínio das principais ferramentas do Microsoft Office: formatação e edição de documentos no Word, criação de planilhas, fórmulas, gráficos e organização de dados no Excel.</p>
+        <span class="tl-cert">✓ Certificado emitido</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTATO -->
+<section class="contact-section" id="contato">
+  <div class="section-eyebrow">04 — Contato</div>
+  <h2 class="section-title">Vamos conversar</h2>
+
+  <p class="contact-intro reveal">
+    Estou em busca de uma oportunidade de estágio na área de saneamento. 
+    Se tiver interesse ou quiser conversar, entre em contato — respondo rápido!
+  </p>
+
+  <div class="contact-list reveal">
+    <a href="mailto:enzo2237gabriel@gmail.com" class="contact-item">
+      <div class="c-left">
+        <span class="c-icon">📧</span>
+        <div><span class="c-lbl">E-mail</span><span class="c-val">enzo2237gabriel@gmail.com</span></div>
+      </div>
+      <span class="c-arrow">→</span>
+    </a>
+    <a href="https://github.com/enzo2237gabriel-rgb" target="_blank" class="contact-item">
+      <div class="c-left">
+        <span class="c-icon">🐙</span>
+        <div><span class="c-lbl">GitHub</span><span class="c-val">github.com/enzo2237gabriel-rgb</span></div>
+      </div>
+      <span class="c-arrow">→</span>
+    </a>
+    <a href="https://wa.me/5585997843414" target="_blank" class="contact-item">
+      <div class="c-left">
+        <span class="c-icon">📱</span>
+        <div><span class="c-lbl">WhatsApp</span><span class="c-val">(85) 9 9784-3414</span></div>
+      </div>
+      <span class="c-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-logo">E. Fontenele</div>
+  <div class="foot-copy">© 2026 — Fortaleza, CE</div>
+</footer>
+
+<script>
+  // cursor
+  const cur = document.getElementById('cur');
+  const ring = document.getElementById('cur-ring');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove', e=>{ mx=e.clientX; my=e.clientY; cur.style.left=mx-4+'px'; cur.style.top=my-4+'px'; });
+  (function animate(){ rx+=(mx-rx-16)*.13; ry+=(my-ry-16)*.13; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(animate); })();
+
+  // reveal on scroll
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  },{ threshold:.1 });
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
